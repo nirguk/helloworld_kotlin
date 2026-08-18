@@ -1,0 +1,23 @@
+{
+  "name": "Kotlin & Pi Sandbox",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21",
+  "remoteUser": "root",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installGradle": "true",
+      "installMaven": "false"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+  "postCreateCommand": "npm install -g --allow-scripts=@google/genai,protobufjs,koffi @earendil-works/pi-coding-agent",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "fwcd.kotlin"
+      ]
+    }
+  }
+}
