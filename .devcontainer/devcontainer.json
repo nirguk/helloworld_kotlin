@@ -2,9 +2,10 @@
   "name": "Kotlin & Pi Sandbox",
   "image": "mcr.microsoft.com/devcontainers/java:1-21",
   "remoteUser": "root",
+
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
-      "version": "none",
+      "version": "21",
       "installGradle": "true",
       "installMaven": "false"
     },
@@ -12,12 +13,19 @@
       "version": "lts"
     }
   },
-  "postCreateCommand": "npm install -g --allow-scripts=@google/genai,protobufjs,koffi @earendil-works/pi-coding-agent",
+
+  "postCreateCommand": "rm -f /etc/apt/sources.list.d/yarn.list && apt-get update && apt-get install -y libgl1 libx11-6 libxext6 libxrender1 libxtst6 libxi6 && npm install -g --allow-scripts=@google/genai,protobufjs,koffi @earendil-works/pi-coding-agent",
+
   "customizations": {
     "vscode": {
       "extensions": [
         "fwcd.kotlin"
       ]
     }
+  },
+
+  "containerEnv": {
+    "GEMINI_API_KEY": "${localEnv:GEMINI_API_KEY}",
+    "OPENROUTER_API_KEY": "${localEnv:OPENROUTER_API_KEY}"
   }
 }
