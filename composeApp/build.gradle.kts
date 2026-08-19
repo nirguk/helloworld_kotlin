@@ -22,7 +22,6 @@ kotlin {
             implementation(compose.ui)
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
-            implementation(libs.kotlinx.coroutines.core)
         }
 
         androidMain.dependencies {
@@ -41,8 +40,7 @@ kotlin {
 
 android {
     // Read SDK version from environment variable, fallback to 35 if not set
-    var sdkVersion = System.getenv("ANDROID_COMPILE_SDK")?.toIntOrNull() ?: 35
-    var targetSdk = sdkVersion
+    val sdkVersion = System.getenv("ANDROID_COMPILE_SDK")?.toIntOrNull() ?: 35
 
     namespace = "com.example.helloworld"
     compileSdk = sdkVersion
@@ -53,7 +51,7 @@ android {
     defaultConfig {
         applicationId = "com.example.helloworld"
         minSdk = 24
-        targetSdk = targetSdk
+        targetSdk = sdkVersion
         versionCode = 1
         versionName = "1.0"
     }
