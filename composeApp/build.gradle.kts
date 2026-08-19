@@ -41,12 +41,15 @@ kotlin {
 
 android {
     // Read SDK version from environment variable, fallback to 35 if not set
-    var sdk_version = System.getenv("ANDROID_COMPILE_SDK")?.toIntOrNull() ?: 35
-    var targetSdk = sdk_version
+    var sdkVersion = System.getenv("ANDROID_COMPILE_SDK")?.toIntOrNull() ?: 35
+    var targetSdk = sdkVersion
 
     namespace = "com.example.helloworld"
-    compileSdk = sdk_version
+    compileSdk = sdkVersion
 
+    // Dynamically uses build tools matching the SDK version (e.g., "35.0.0")
+    buildToolsVersion = "${sdkVersion}.0.0"
+    
     defaultConfig {
         applicationId = "com.example.helloworld"
         minSdk = 24
