@@ -1,21 +1,21 @@
 {
-  "name": "Kotlin & Pi Sandbox",
-  "image": "mcr.microsoft.com/devcontainers/java:1-21",
+  "name": "Ubuntu Android, Java & Node (Cached)",
+  "build": {
+    "context": ".",
+    "dockerfile": "Dockerfile"
+  },
   "remoteUser": "root",
-
+  "mounts": [
+    "source=${localEnv:USERPROFILE}/.gradle,target=/root/.gradle,type=bind",
+    "source=${localEnv:USERPROFILE}/.m2,target=/root/.m2,type=bind",
+    "source=${localEnv:USERPROFILE}/.vscode-java,target=/root/.vscode-java,type=bind"
+  ],
   "features": {
-    "ghcr.io/devcontainers/features/java:1": {
-      "version": "21",
-      "installGradle": "true",
-      "installMaven": "false"
-    },
     "ghcr.io/devcontainers/features/node:1": {
-      "version": "lts"
+      "version": "26"
     }
   },
-
-  "postCreateCommand": "rm -f /etc/apt/sources.list.d/yarn.list && apt-get update && apt-get install -y libgl1 libx11-6 libxext6 libxrender1 libxtst6 libxi6 && npm install -g --allow-scripts=@google/genai,protobufjs,koffi @earendil-works/pi-coding-agent",
-
+  "postCreateCommand": "./.devcontainer/setup.sh",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -23,9 +23,11 @@
       ]
     }
   },
-
   "containerEnv": {
+    "ANDROID_HOME": "/opt/android-sdk",
+    "ANDROID_SDK_ROOT": "/opt/android-sdk",
     "GEMINI_API_KEY": "${localEnv:GEMINI_API_KEY}",
-    "OPENROUTER_API_KEY": "${localEnv:OPENROUTER_API_KEY}"
+    "OPENROUTER_API_KEY": "${localEnv:OPENROUTER_API_KEY}",
+    "ANDROID_COMPILE_SDK": "35"
   }
 }
