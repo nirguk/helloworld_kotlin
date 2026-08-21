@@ -113,7 +113,8 @@ fun MainScreen() {
         bottomBar = {
             Surface(
                 tonalElevation = 8.dp,
-                modifier = Modifier.fillMaxWidth()
+                // Pad above the OS navigation bar (home/back/gesture area)
+                modifier = Modifier.fillMaxWidth().navigationBarsPadding()
             ) {
                 Row(
                     modifier = Modifier
