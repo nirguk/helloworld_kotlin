@@ -6,7 +6,7 @@
     "agentOverrides": {
       "oracle":     { "model": "poolside/laguna-s-2.1" },
       "reviewer":   { "model": "poolside/laguna-s-2.1" },
-      "worker":     { "model": "inception/mercury-2" },
+      "worker":     { "model": "inclusionai/ling-3.0-flash" },
       "researcher": { "model": "inclusionai/ling-3.0-flash" },
       "scout":      { "model": "inclusionai/ling-3.0-flash" },
       "delegate":   { "model": "inherit" }
