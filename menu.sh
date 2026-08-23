@@ -1,75 +1,113 @@
 #!/usr/bin/env bash
 
-# Colors for menu styling
-BLUE='\030[1;34m'
-NC='\030[0m' # No Color
+BLUE='\033[1;34m'
+NC='\033[0m'
 
-echo -e "${BLUE}=== Compose Multiplatform Launcher ===${NC}"
+while true; do
+  clear
+  echo -e "${BLUE}══════════════ Compose Multiplatform Launcher ══════════════${NC}"
+  echo ""
+  echo "   BUILD & DEPLOY                    QUALITY & TESTING"
+  echo "   ─────────────────────────         ─────────────────────────────"
+  echo "   1) 📂 Build Project              6) 📋 Static Analysis [detekt]"
+  echo "   2) 🖥️  Run Desktop App            7) 🔬 Desktop Tests [desktopTest]"
+  echo "   3) 📱 Assemble Debug APK          8) 📱 Android Tests [testDebugUnitTest]"
+  echo "   4) 📲 Install Debug APK           9) 🔍 All Module Tests [allTests]"
+  echo "   5) 📱 Launch Android App         10) ✅ Full Verification [check]"
+  echo ""
+  echo "   CLEANUP & EXIT"
+  echo "   ─────────────────────────"
+  echo "  11) 🧹 Delete Build Artifacts [clean]"
+  echo "  12) ❌ Quit"
+  echo ""
+  echo -n "  Select action [1-12]: "
 
-options=(
-  "Build Project (./gradlew build)"
-  "Run Desktop App (./gradlew :composeApp:run)"
-  "Assemble Debug APK (./gradlew :composeApp:assembleDebug)"
-  "Install Debug APK to Device (./gradlew :composeApp:installDebug)"
-  "Launch Android App via ADB"
-  "Clean Project (./gradlew clean)"
-  "Run All Tests (./gradlew :composeApp:allTests)"
-  "Run Desktop Tests (./gradlew :composeApp:desktopTest)"
-  "Run Lint/Detekt (./gradlew detekt)"
-  "Run All Checks (./gradlew check)"
-  "Quit"
-)
+  read -r choice
 
-PS3="Select an action [1-${#options[@]}]: "
-
-select opt in "${options[@]}"; do
-  case $opt in
-    "Build Project (./gradlew build)")
+  case $choice in
+    1)
+      echo ""
       ./gradlew build
-      break
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
       ;;
-    "Run Desktop App (./gradlew :composeApp:run)")
+    2)
+      echo ""
       ./gradlew :composeApp:run
-      break
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
       ;;
-    "Assemble Debug APK (./gradlew :composeApp:assembleDebug)")
+    3)
+      echo ""
       ./gradlew :composeApp:assembleDebug
-      break
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
       ;;
-    "Install Debug APK to Device (./gradlew :composeApp:installDebug)")
+    4)
+      echo ""
       ./gradlew :composeApp:installDebug
-      break
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
       ;;
-    "Launch Android App via ADB")
+    5)
       adb shell am start -n com.example.helloworld/com.example.helloworld.MainActivity
-      break
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
       ;;
-    "Clean Project (./gradlew clean)")
-      ./gradlew clean
-      break
-      ;;
-    "Run All Tests (./gradlew :composeApp:allTests)")
-      ./gradlew :composeApp:allTests
-      break
-      ;;
-    "Run Desktop Tests (./gradlew :composeApp:desktopTest)")
-      ./gradlew :composeApp:desktopTest
-      break
-      ;;
-    "Run Lint/Detekt (./gradlew detekt)")
+    6)
+      echo ""
       ./gradlew detekt
-      break
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
       ;;
-    "Run All Checks (./gradlew check)")
+    7)
+      echo ""
+      ./gradlew :composeApp:desktopTest
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
+      ;;
+    8)
+      echo ""
+      ./gradlew :composeApp:testDebugUnitTest
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
+      ;;
+    9)
+      echo ""
+      ./gradlew :composeApp:allTests
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
+      ;;
+    10)
+      echo ""
       ./gradlew check
-      break
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
       ;;
-    "Quit")
+    11)
+      echo ""
+      ./gradlew clean
+      echo ""
+      echo "Press Enter to return to menu..."
+      read -r
+      ;;
+    12)
       echo "Exiting..."
       exit 0
       ;;
     *)
-      echo "Invalid option $REPLY. Please try again."
+      echo "Invalid option. Press Enter to try again..."
+      read -r
       ;;
   esac
 done
