@@ -82,7 +82,8 @@ fun SplashScreen() {
                 Box(contentAlignment = Alignment.Center) {
                     Text(
                         text = "👋",
-                        fontSize = 42.sp
+                        fontSize = 42.sp,
+                        fontFamily = emojiFontFamily()
                     )
                 }
             }
@@ -222,7 +223,7 @@ fun HelloPage(onNavigateToWorld: () -> Unit) {
                     modifier = Modifier.size(72.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text("✨", fontSize = 32.sp)
+                        Text("✨", fontSize = 32.sp, fontFamily = emojiFontFamily())
                     }
                 }
                 Spacer(modifier = Modifier.height(20.dp))
@@ -251,7 +252,8 @@ fun HelloPage(onNavigateToWorld: () -> Unit) {
                 Text(
                     text = "💡 Tip: Swipe left/right or use bottom buttons",
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                    fontFamily = emojiFontFamily()
                 )
             }
         }
@@ -276,7 +278,7 @@ fun WorldPage() {
                 modifier = Modifier.size(100.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text("🌍", fontSize = 48.sp)
+                    Text("🌍", fontSize = 48.sp, fontFamily = emojiFontFamily())
                 }
             }
             Spacer(modifier = Modifier.height(24.dp))
