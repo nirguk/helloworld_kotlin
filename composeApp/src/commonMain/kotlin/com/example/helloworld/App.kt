@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
@@ -22,6 +23,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
+import helloworldapp.composeapp.generated.resources.Res
+import helloworldapp.composeapp.generated.resources.ic_globe
+import helloworldapp.composeapp.generated.resources.ic_sparkles
+import helloworldapp.composeapp.generated.resources.ic_waving_hand
 
 @Composable
 fun App() {
@@ -80,9 +86,10 @@ fun SplashScreen() {
                 modifier = Modifier.size(100.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(
-                        text = "👋",
-                        fontSize = 42.sp
+                    Image(
+                        painter = painterResource(Res.drawable.ic_waving_hand),
+                        contentDescription = null,
+                        modifier = Modifier.size(42.dp)
                     )
                 }
             }
@@ -222,7 +229,11 @@ fun HelloPage(onNavigateToWorld: () -> Unit) {
                     modifier = Modifier.size(72.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text("✨", fontSize = 32.sp)
+                        Image(
+                            painter = painterResource(Res.drawable.ic_sparkles),
+                            contentDescription = null,
+                            modifier = Modifier.size(32.dp)
+                        )
                     }
                 }
                 Spacer(modifier = Modifier.height(20.dp))
@@ -276,7 +287,11 @@ fun WorldPage() {
                 modifier = Modifier.size(100.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text("🌍", fontSize = 48.sp)
+                    Image(
+                        painter = painterResource(Res.drawable.ic_globe),
+                        contentDescription = null,
+                        modifier = Modifier.size(48.dp)
+                    )
                 }
             }
             Spacer(modifier = Modifier.height(24.dp))
