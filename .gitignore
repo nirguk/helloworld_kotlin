@@ -25,3 +25,6 @@ composeApp/.gradle/
 
 # Logs
 *.log
+
+# Scratch / preview assets
+scratch/

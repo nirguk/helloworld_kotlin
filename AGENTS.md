@@ -37,4 +37,15 @@ the system prompt automatically from the repo root so every agent run shares the
 
 ## Conventions
 - Prefer simple, standard APIs and verify against the installed dependency sources before building custom ones.
-- `.gitignore` ignores `build/`, `.gradle/`, `*.log`, and `scratch/`.
+- `.gitignore` ignores `build/`, `.gradle/`, `*.log`, `scratch/`, and `.env.*`.
+
+## `scratch/` — temporary workspace
+A user-accessible scratch directory at the repo root. It is git-ignored by design
+(`scratch/` is in `.gitignore`), so drop-in files never pollute version control.
+Use it for:
+- Quick experiment scripts, one-off downloads, or preview assets.
+- Work-in-progress that does not belong in `composeApp/`.
+- Agent scratch output (e.g. generated samples, diffs) that should live outside the build.
+- Holding files for fast hand-off to the user (just point them at `./scratch/...`), then
+  clean up when done. Since it is untracked, there is no need to `git rm` before removing.
+
