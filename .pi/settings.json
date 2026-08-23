@@ -1,7 +1,23 @@
 {
   "defaultProvider": "openrouter",
-  "defaultModel": "stealth/ox-alpha",
+  "defaultModel": "poolside/laguna-s-2.1",
+  "subagents": {
+    "defaultProvider": "openrouter",
+    "agentOverrides": {
+      "oracle":     { "model": "poolside/laguna-s-2.1" },
+      "reviewer":   { "model": "poolside/laguna-s-2.1" },
+      "worker":     { "model": "inception/mercury-2" },
+      "researcher": { "model": "inclusionai/ling-3.0-flash" },
+      "scout":      { "model": "inclusionai/ling-3.0-flash" },
+      "delegate":   { "model": "inherit" }
+    }
+  },
   "packages": [
-    "npm:pi-web-access"
+    "npm:pi-web-access",
+    "npm:pi-subagents"
+  ],
+  "skills": [],
+  "extensions": [
+    "./extensions/openrouter-free-analysis.ts"
   ]
 }
