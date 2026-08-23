@@ -1,10 +1,10 @@
 {
   "defaultProvider": "openrouter",
-  "defaultModel": "poolside/laguna-s-2.1",
+  "defaultModel": "deepseek/deepseek-v4-flash",
   "subagents": {
     "defaultProvider": "openrouter",
     "agentOverrides": {
-      "oracle":     { "model": "poolside/laguna-s-2.1" },
+      "oracle":     { "model": "deepseek/deepseek-v4-flash" },
       "reviewer":   { "model": "poolside/laguna-s-2.1" },
       "worker":     { "model": "inclusionai/ling-3.0-flash" },
       "researcher": { "model": "inclusionai/ling-3.0-flash" },
