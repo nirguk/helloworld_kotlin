@@ -1,0 +1,29 @@
+# detekt configuration file
+# https://detekt.dev/configurations.html
+# buildUponDefaultConfig and allRules are set in composeApp/build.gradle.kts
+
+style:
+  ForbiddenComment:
+    active: false
+  MaxLineLength:
+    active: false
+
+complexity:
+  LongMethod:
+    active: false
+  LongParameterList:
+    active: false
+  TooManyFunctions:
+    active: false
+
+naming:
+  FunctionNaming:
+    active: true
+
+comments:
+  UndocumentedPublicClass:
+    active: false
+  UndocumentedPublicFunction:
+    active: false
+  UndocumentedPublicProperty:
+    active: false

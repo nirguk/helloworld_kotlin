@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.androidApplication)
+    alias(libs.plugins.detekt)
 }
 
 kotlin {
@@ -33,6 +34,26 @@ kotlin {
             dependencies {
                 implementation(compose.desktop.currentOs)
                 implementation(libs.kotlinx.coroutines.core)
+            }
+        }
+
+        named("commonTest") {
+            dependencies {
+                implementation(kotlin("test"))
+                implementation(libs.compose.ui.test)
+                implementation(libs.compose.ui.test.junit4)
+            }
+        }
+
+        named("desktopTest") {
+            dependencies {
+                implementation(compose.desktop.currentOs)
+            }
+        }
+
+        named("androidUnitTest") {
+            dependencies {
+                implementation(kotlin("test"))
             }
         }
     }
@@ -70,4 +91,10 @@ compose.desktop {
             packageVersion = "1.0.0"
         }
     }
+}
+
+detekt {
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+    buildUponDefaultConfig = true
+    allRules = false
 }
