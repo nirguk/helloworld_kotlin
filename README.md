@@ -1,5 +1,8 @@
 # HelloWorld - Compose Multiplatform App Template
 
+[![CI](https://github.com/your-org/your-repo/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/your-repo/actions/workflows/ci.yml)
+[![Detekt](https://github.com/your-org/your-repo/actions/workflows/ci.yml/badge.svg?label=detekt)](https://github.com/your-org/your-repo/actions/workflows/ci.yml)
+
 An initial template project built with **Kotlin** and **Compose Multiplatform**, designed to run natively on both **PC Windows Desktop** and **Android Phones** from a single shared codebase.
 
 ---
@@ -24,15 +27,26 @@ An initial template project built with **Kotlin** and **Compose Multiplatform**,
 ├── composeApp/
 │   ├── src/
 │   │   ├── commonMain/kotlin/com/example/helloworld/App.kt       # Shared UI (Splash, Pager, Hello & World pages)
-│   │   ├── androidMain/kotlin/com/example/helloworld/MainActivity.kt # Android entry point
-│   │   ├── androidMain/AndroidManifest.xml                       # Android manifest
-│   │   └── desktopMain/kotlin/com/example/helloworld/Main.kt       # PC Desktop entry point
+│   │   ├── commonTest/                                        # Shared unit tests
+│   │   ├── androidMain/
+│   │   │   ├── kotlin/com/example/helloworld/MainActivity.kt   # Android entry point
+│   │   │   ├── AndroidManifest.xml                            # Android manifest
+│   │   │   └── res/values/                                    # Android resources
+│   │   ├── desktopMain/
+│   │   │   ├── kotlin/com/example/helloworld/Main.kt           # PC Desktop entry point
+│   │   │   └── desktopTest/                                   # Desktop-specific tests
+│   │   └── config/
+│   │       └── detekt/                                        # Detekt configuration
+├── .github/
+│   ├── workflows/ci.yml                                       # GitHub Actions CI pipeline
+│   └── dependabot.yml                                         # Dependabot dependency updates
 ├── gradle/
-│   └── libs.versions.toml                                        # Version catalog (Kotlin, Compose, AGP)
+│   └── libs.versions.toml                                     # Version catalog (Kotlin, Compose, AGP)
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── gradlew / gradlew.bat
-└── menu.sh
+├── menu.sh
+└── README.md
 ```
 
 ## 🚀 How to Build & Run
@@ -49,4 +63,33 @@ To simplify Gradle interactions, use the provided **menu.sh** script. It provide
 ```bash
 ./menu.sh
 ```
-Options include: Build Project, Run Desktop App, Assemble Debug APK, Install Debug APK to Device, Launch Android App via ADB, Clean Project, and Quit.
+Options include: Build Project, Run Desktop App, Assemble Debug APK, Install Debug APK to Device, Launch Android App via ADB, Clean Project, Run All Tests, Run Desktop Tests, Run Lint/Detekt, Run All Checks, and Quit.
+
+## 🧪 Testing
+
+Run all shared and platform-specific tests:
+```bash
+./gradlew :composeApp:allTests
+```
+
+Run desktop-specific tests only:
+```bash
+./gradlew :composeApp:desktopTest
+```
+
+## 🔍 Linting
+
+This project uses [Detekt](https://detekt.dev/) for static code analysis. Run the linter with:
+```bash
+./gradlew detekt
+```
+
+## 🚀 CI
+
+This project uses GitHub Actions for continuous integration. The CI workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main` and performs:
+- Full build including Android (`./gradlew build`)
+- Detekt linting (`./gradlew detekt`)
+
+## 📊 Code Quality
+
+[![Detekt](https://github.com/your-org/your-repo/actions/workflows/ci.yml/badge.svg?label=detekt)](https://github.com/your-org/your-repo/actions/workflows/ci.yml)

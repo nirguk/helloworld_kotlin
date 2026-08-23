@@ -13,6 +13,10 @@ options=(
   "Install Debug APK to Device (./gradlew :composeApp:installDebug)"
   "Launch Android App via ADB"
   "Clean Project (./gradlew clean)"
+  "Run All Tests (./gradlew :composeApp:allTests)"
+  "Run Desktop Tests (./gradlew :composeApp:desktopTest)"
+  "Run Lint/Detekt (./gradlew detekt)"
+  "Run All Checks (./gradlew check)"
   "Quit"
 )
 
@@ -42,6 +46,22 @@ select opt in "${options[@]}"; do
       ;;
     "Clean Project (./gradlew clean)")
       ./gradlew clean
+      break
+      ;;
+    "Run All Tests (./gradlew :composeApp:allTests)")
+      ./gradlew :composeApp:allTests
+      break
+      ;;
+    "Run Desktop Tests (./gradlew :composeApp:desktopTest)")
+      ./gradlew :composeApp:desktopTest
+      break
+      ;;
+    "Run Lint/Detekt (./gradlew detekt)")
+      ./gradlew detekt
+      break
+      ;;
+    "Run All Checks (./gradlew check)")
+      ./gradlew check
       break
       ;;
     "Quit")

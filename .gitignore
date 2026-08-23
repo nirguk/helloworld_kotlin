@@ -28,3 +28,14 @@ composeApp/.gradle/
 
 # Scratch / preview assets
 scratch/
+
+# Detekt
+detekt/
+
+# Test reports
+composeApp/build/reports/
+composeApp/build/test-results/
+
+
+# OS
+thumbs.db
