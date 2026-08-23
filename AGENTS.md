@@ -9,6 +9,11 @@ the system prompt automatically from the repo root so every agent run shares the
 - `composeApp/src/desktopMain/...` — JVM/Desktop entry point (`Main.kt`) + desktop-only sources/resources.
 - `composeApp/src/desktopMain/resources/font/` — desktop-only font assets; files here are placed on the
   JVM classpath at runtime as `font/<name>`.
+- `config/detekt/detekt.yml` — detekt static analysis configuration.
+- `composeApp/src/commonTest/...` — shared unit tests (common module).
+- `composeApp/src/desktopTest/...` — desktop-specific Compose UI tests.
+- `composeApp/src/androidUnitTest/...` — Android unit tests (JVM, non-instrumented).
+- `.editorconfig` — IDE/editor code style configuration.
 - Versions in `gradle/libs.versions.toml`; `compose = 1.7.3`, Kotlin `2.1.0`.
 
 ## Build & run (see `menu.sh`)
@@ -16,6 +21,10 @@ the system prompt automatically from the repo root so every agent run shares the
 - Build everything: `./gradlew build`
 - Assemble debug APK: `./gradlew :composeApp:assembleDebug`
 - Compile only (fast feedback): `./gradlew :composeApp:compileKotlinDesktop :composeApp:compileKotlinMetadata`
+- Run all tests: `./gradlew :composeApp:allTests`
+- Run desktop tests: `./gradlew :composeApp:desktopTest`
+- Run detekt: `./gradlew detekt`
+- Run all checks: `./gradlew check`
 - Clean: `./gradlew clean`
 - Note: builds work offline once Gradle/AndroidX/Skiko deps are cached.
 
